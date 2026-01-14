@@ -1,0 +1,24 @@
+name: Eternal Private Doa & Dzikir
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+
+      - name: Run Doa Bot
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        # Output sepenuhnya dibuang ke /dev/null agar tetap privat
+        run: python bot.py > /dev/null 2>&1
